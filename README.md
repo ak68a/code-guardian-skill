@@ -2,7 +2,7 @@
 
 Anti-footgun protocol for AI-assisted coding. Prevents common AI coding failures: wrong assumptions, over-engineering, dead code, scope creep, sycophantic agreement, and silent modifications.
 
-This skill provides PRE-FLIGHT and POST-FLIGHT checklists that guide AI assistants to write better, simpler code.
+This skill operates in two modes: **always-on background rules** that prevent issues during coding, and **explicit checkpoints** (`cg` commands) for thorough reviews.
 
 ## Who this is for
 
@@ -67,29 +67,35 @@ To automatically provide this Skill to everyone working in a repository, configu
 
 ## What This Skill Offers
 
-### PRE-FLIGHT Checks (Before Coding)
+### Background Mode (Always Active)
 
-- **Assumption Check**: Surface implicit assumptions before implementing
-- **Ambiguity Detection**: Stop and clarify when multiple interpretations exist
-- **Scope Confirmation**: Explicitly state what will and won't be touched
-- **Simplicity-First Design**: Default to the simplest solution
+Rules enforced **during** coding, not just before or after:
 
-### POST-FLIGHT Checks (After Coding)
+| Rule | What It Prevents |
+|------|------------------|
+| **Assumption Surfacing** | Building on unstated assumptions |
+| **Confusion Signaling** | Silently picking a path when unsure |
+| **Clarifying Questions** | Guessing when ambiguity exists |
+| **Anti-Sycophancy** | Agreeing to avoid friction |
+| **Scope Boundaries** | Touching unrelated code |
+| **Hands Off Unrelated Code** | "Improving" things outside scope |
+| **Comment Integrity** | Silent comment drift |
+| **Simplicity During Implementation** | Bloat accumulating unnoticed |
+| **Clean As You Go** | Dead code accumulation |
+| **Match Existing Patterns** | API style drift |
+| **Conceptual Checkpoints** | Off-by-one errors, wrong invariants |
 
-- **Line count sanity**: Could this be 50% shorter?
-- **Dead code scan**: Unused functions, imports, variables?
-- **Scope drift**: Did anything change outside the stated scope?
-- **Comment integrity**: Were unrelated comments modified?
-- **API consistency**: Does this match existing codebase patterns?
+### Checkpoint Commands
 
-### Anti-Patterns to Avoid
+For thorough reviews at specific points:
 
-| Pattern | Instead |
-|---------|---------|
-| Adding abstraction "for flexibility" | Add it when actually needed |
-| Creating generic APIs for specific problems | Write the specific solution first |
-| Multiple files when one suffices | Start with one file, split when painful |
-| Agreeing with questionable user direction | Push back with concrete reasons |
+| Command | When to Use |
+|---------|-------------|
+| `cg pre` | Before starting implementation |
+| `cg post` | After completing implementation |
+| `cg simplify` | When code feels bloated |
+| `cg scope` | To verify what was touched |
+| `cg assumptions` | To surface hidden assumptions |
 
 ### Commands
 

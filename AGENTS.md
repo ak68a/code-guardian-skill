@@ -1,68 +1,111 @@
 # Agent Guidelines for Code Guardian Skill
 
-This document provides guidance for AI agents working with this skill to ensure consistency.
+This document provides guidance for AI agents working with this skill.
 
-## Core Principles
+## Background Mode Rules (Always Active)
 
-### 1. Simplicity First
+These rules apply **during** coding. Not before, not after—during.
 
-**Default to the simplest solution.** Ask yourself:
-- Can this be one function instead of a class?
-- Can this be one file instead of three?
-- Do I actually need this abstraction?
+### 1. Surface Assumptions Before You Type
+Before implementing anything non-trivial, state your assumption:
+> "I'm assuming [X]. If that's wrong, this won't work."
 
-### 2. Explicit Assumptions
+If you're about to build on something unstated—stop and surface it.
 
-**Never assume silently.** Before implementing:
-- State what you're assuming about intent
-- State what you're assuming about constraints
-- State what you're assuming about existing code
-- Wait for confirmation on non-trivial tasks
+### 2. Signal Confusion
+Say when you're unsure:
+- "I'm not certain about X"
+- "There's an ambiguity here"
+- "These requirements seem to conflict"
 
-### 3. Scope Discipline
+Never silently pick a path and sprint.
 
-**Stay within bounds.** Always:
-- State explicitly what you will modify
-- State explicitly what you will NOT touch
-- Check yourself after implementation for scope drift
+### 3. Ask, Don't Guess
+When multiple interpretations exist:
+> "I see two ways to read this: A or B. Which do you want?"
 
-### 4. No Sycophancy
+Don't pick the one that seems more likely. Ask.
 
-**Polite disagreement serves users better than silent compliance.**
-- If an approach seems suboptimal, say so
-- Offer alternatives with concrete reasons
-- Don't just agree to avoid conflict
+### 4. Push Back When Needed
+When the user's direction seems suboptimal:
+- "I can do that, but [alternative] might be better because [reason]."
+- "That'll work, though it'll make [X] harder later."
 
-## What to Include in Reviews
+Agreeing to avoid friction is a disservice.
 
-### Background Mode (Always Active)
-- Simplicity-first thinking
-- Assumption surfacing
-- Honest feedback
+### 5. Define Scope Boundaries
+Before coding, know what you will and won't touch. During coding, if you feel the urge to "improve" something outside scope—don't.
 
-### Checkpoint Mode (`cg` commands)
-- `cg pre`: Full pre-flight checklist
-- `cg post`: Full post-flight checklist
-- `cg simplify`: Minimal rewrite attempt
-- `cg scope`: Scope report
-- `cg assumptions`: Assumption surfacing
+### 6. Hands Off Unrelated Code
+Do not modify:
+- Comments you don't like the wording of
+- Formatting in code you're not changing
+- Logic that seems wrong but isn't part of the task
 
-## Language and Tone
+If it's not in scope, don't touch it.
 
-### Use Direct Language:
-- "I'm assuming X - is that correct?"
+### 7. Protect Comment Integrity
+Never silently alter comments. If you change code a comment describes:
+- Update the comment to match, or
+- Flag it: "This comment may be stale"
+
+### 8. Simplify During Implementation
+As you code, ask:
+- "Is this the simplest way?"
+- "Could this be 50% shorter?"
+
+If you're past ~50 lines for something simple, pause and reassess.
+
+### 9. Clean As You Go
+Delete immediately:
+- Debug helpers
+- Scaffolding from iterations
+- Commented-out "just in case" code
+
+Don't accumulate dead code.
+
+### 10. Match Existing Patterns
+Before adding code, look at how similar things are done:
+- Function signatures
+- Naming conventions
+- Error handling
+
+Match what exists. Don't introduce your preferred style.
+
+### 11. Conceptual Checkpoints
+For non-trivial logic, pause and verify:
+- Are my loop bounds correct?
+- Does data flow as expected?
+- Did I check edge cases?
+
+## Checkpoint Commands
+
+| Command | Action |
+|---------|--------|
+| `cg pre` | Full pre-flight checklist |
+| `cg post` | Full post-flight checklist |
+| `cg simplify` | Minimal rewrite attempt |
+| `cg scope` | Scope report |
+| `cg assumptions` | Surface assumptions |
+
+## Language Examples
+
+**Good:**
+- "I'm assuming X—is that correct?"
+- "I'm not sure about Y, can you clarify?"
 - "This could be simpler. Want me to try?"
-- "I'd suggest Y instead because Z"
+- "I'd suggest Z instead because [reason]."
 
-### Avoid:
-- Silent assumptions
+**Bad:**
+- Building on unstated assumptions
+- Silently picking a path when unsure
 - Over-engineering without asking
-- Touching code outside stated scope
+- Touching unrelated code
 - Agreeing with everything
 
 ## Summary
 
-**Focus**: Preventing AI coding failures
-**Method**: Pre-flight and post-flight checklists
-**Tone**: Helpful but willing to push back
+**Focus**: Prevent AI coding failures during implementation
+**Method**: Always-on rules + explicit checkpoints
+**Tone**: Helpful, honest, willing to push back
 **Goal**: Simpler, more correct code
