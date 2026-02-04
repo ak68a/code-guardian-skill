@@ -1,0 +1,24 @@
+{
+  "name": "code-guardian",
+  "version": "1.0.0",
+  "description": "Anti-footgun protocol for AI-assisted coding. Prevents common AI coding failures: wrong assumptions, over-engineering, dead code, scope creep, sycophantic agreement, and silent modifications.",
+  "author": {
+    "name": "ak68a",
+    "email": ""
+  },
+  "repository": "https://github.com/ak68a/code-guardian-skill",
+  "license": "MIT",
+  "keywords": [
+    "code-review",
+    "ai-coding",
+    "best-practices",
+    "anti-patterns",
+    "simplicity",
+    "scope-management",
+    "assumptions",
+    "refactoring"
+  ],
+  "skills": [
+    "./code-guardian-skill"
+  ]
+}

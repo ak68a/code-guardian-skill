@@ -1,0 +1,47 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/claude-code/refs/heads/main/marketplace/marketplace.schema.json",
+  "name": "code-guardian-skill",
+  "version": "1.0.0",
+  "owner": {
+    "name": "ak68a",
+    "email": ""
+  },
+  "metadata": {
+    "description": "Anti-footgun protocol for AI-assisted coding. Prevents common AI coding failures through pre-flight and post-flight checklists."
+  },
+  "plugins": [
+    {
+      "name": "code-guardian",
+      "description": "Anti-footgun protocol for AI-assisted coding. Prevents common AI coding failures: wrong assumptions, over-engineering, dead code, scope creep, sycophantic agreement, and silent modifications.",
+      "repository": "https://github.com/ak68a/code-guardian-skill",
+      "version": "1.0.0",
+      "author": {
+        "name": "ak68a",
+        "email": ""
+      },
+      "license": "MIT",
+      "category": "development",
+      "keywords": [
+        "code-review",
+        "ai-coding",
+        "best-practices",
+        "anti-patterns",
+        "simplicity",
+        "scope-management"
+      ],
+      "tags": [
+        "code-review",
+        "ai-coding",
+        "best-practices",
+        "anti-patterns",
+        "simplicity",
+        "scope-management"
+      ],
+      "source": "./",
+      "skills": [
+        "./code-guardian-skill"
+      ],
+      "strict": false
+    }
+  ]
+}
